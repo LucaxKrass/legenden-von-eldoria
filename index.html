@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legenden von Eldoria – Spiel herunterladen</title>
+<meta name="description" content="Ein 3D-Rollenspiel für Windows. Allein oder mit bis zu vier Freunden. Hier gibt es immer die neueste Version.">
+<meta property="og:title" content="Legenden von Eldoria">
+<meta property="og:description" content="Ein 3D-Rollenspiel für Windows. Allein oder mit bis zu vier Freunden.">
+<meta property="og:image" content="https://lucaxkrass.github.io/legenden-von-eldoria/bilder/dorf.jpg">
+<link rel="icon" href="bilder/symbol.png">
+<style>
+:root{
+  --himmel:#8fb6d6; --wiese:#1f4a2a; --wiese-hell:#d9efc4; --asche:#2a1d1b; --glut:#ff8a3c; --leere:#1d1433; --flieder:#cdb8ff; --gold:#f0c050; --hell:#fbf7ec;
+  --titel:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; --text:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --rand:max(20px,calc((100vw - 1180px)/2));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 var(--text);color:var(--hell);background:var(--leere)}
+h1,h2,h3{font-family:var(--titel);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700}
+h3{font-size:1.35rem}
+p{margin:0;max-width:62ch}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+.start{position:relative;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,6vh,64px) var(--rand) clamp(28px,5vh,52px);color:#10243a;isolation:isolate;overflow:hidden}
+.start>img{position:absolute;inset:0;z-index:-2;height:100%;object-fit:cover;object-position:50% 60%}
+.start::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#cfe0ee 0,#cfe0eecc 22%,#cfe0ee00 48%,#1f4a2a00 62%,#1f4a2a 100%)}
+.start h1{font-size:clamp(2.9rem,7.4vw,6.6rem);letter-spacing:-.025em}
+.start .satz{font-size:clamp(1.1rem,2vw,1.4rem);margin-top:14px;max-width:48ch;font-weight:600}
+.holen{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;color:var(--hell)}
+.knopf{display:inline-block;padding:18px 34px;border-radius:8px;background:var(--gold);color:#2a1a05;font-weight:700;font-size:1.2rem;text-decoration:none;box-shadow:0 5px 0 #a87a1c;transition:transform .12s,box-shadow .12s}
+.knopf:hover{transform:translateY(2px);box-shadow:0 3px 0 #a87a1c}
+.knopf:active{transform:translateY(5px);box-shadow:none}
+.daten{font-size:1rem;line-height:1.45}
+.daten b{display:block}
+
+section{padding:clamp(64px,10vw,130px) var(--rand)}
+.kopf{display:grid;gap:18px;margin-bottom:clamp(30px,5vw,56px)}
+figure{margin:0}
+figure img{border-radius:6px}
+figcaption{margin-top:10px;font-size:1rem}
+
+.welt{background:var(--wiese);color:var(--wiese-hell)}
+.welt .reihe{display:grid;grid-template-columns:3fr 2fr;gap:26px}
+.welt .reihe+.reihe{grid-template-columns:2fr 3fr;margin-top:26px}
+.welt .reihe img{aspect-ratio:auto;height:clamp(200px,29vw,380px);object-fit:cover}
+
+.tiefe{background:var(--asche);color:#f3ddd0}
+.tiefe .gross{margin:0 calc(var(--rand)*-1) 26px}
+.tiefe .gross img{border-radius:0;max-height:640px;object-fit:cover;object-position:50% 45%}
+.tiefe .gross figcaption{padding:0 var(--rand)}
+.tore{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+.zusammen{background:var(--leere);color:#e6dcff}
+.zusammen .paar{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,64px);align-items:center}
+.zusammen .text{display:grid;gap:18px}
+ol{margin:0;padding-left:1.3em;display:grid;gap:12px;max-width:60ch}
+ol li::marker{font-family:var(--titel);font-weight:700;color:var(--gold)}
+
+.los{background:#130c24;color:#e6dcff}
+.los .paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,80px)}
+.los .paar>div{display:grid;gap:18px;align-content:start}
+.los .holen{margin-top:clamp(40px,6vw,70px);padding-top:clamp(30px,4vw,44px);border-top:1px solid #ffffff2e}
+@media(max-width:820px){
+  body{font-size:17px}
+  .welt .reihe,.welt .reihe+.reihe,.tore,.zusammen .paar,.los .paar{grid-template-columns:1fr}
+  .welt .reihe img{height:auto}
+  .knopf{width:100%;text-align:center}
+  .start>img{object-position:50% 50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knopf{transition:none}}
+</style>
+</head>
+<body>
+<header class="start">
+  <img src="bilder/dorf.jpg" alt="Das ummauerte Dorf Eldoria auf einer grünen Ebene, am Horizont das violette Schloss der Leere">
+  <div>
+    <h1>Legenden von Eldoria</h1>
+    <p class="satz">Ein Rollenspiel in einer großen offenen Welt. Allein oder mit bis zu vier Freunden.</p>
+  </div>
+  <div class="holen">
+    <a class="knopf" href="https://github.com/LucaxKrass/legenden-von-eldoria/releases/latest/download/Legenden-von-Eldoria.zip">Spiel herunterladen</a>
+    <p class="daten"><b>Version 1 vom 30.12.2026</b>Windows, 64 Bit · ZIP mit 49 MB</p>
+  </div>
+</header>
+
+<main>
+<section class="welt">
+  <div class="kopf">
+    <h2>Vor der Mauer fängt es an</h2>
+    <p>Du startest im Dorf Eldoria und gehst, wohin du willst: durch Moor und Wüste, in den Pilzwald, hinauf in den Schnee. Unterwegs warten 7 weitere Siedlungen, 418 Quests und 105 Arten von Gegnern.</p>
+  </div>
+  <div class="reihe">
+    <figure><img src="bilder/frost.jpg" width="1200" height="675" loading="lazy" alt="Siedlung mit hellen Mauern am Rand eines verschneiten Gebirges"><figcaption>Eine Siedlung am Rand des Gebirges</figcaption></figure>
+    <figure><img src="bilder/pilzwald.jpg" width="1200" height="675" loading="lazy" alt="Riesige rote und violette Pilze auf violettem Boden"><figcaption>Der Pilzwald</figcaption></figure>
+  </div>
+  <div class="reihe">
+    <figure><img src="bilder/wiese.jpg" width="1200" height="675" loading="lazy" alt="Held auf einer blühenden Wiese unter großen Bäumen"><figcaption>Blumenwiesen im Grünen</figcaption></figure>
+    <figure><img src="bilder/silvanis.jpg" width="1200" height="675" loading="lazy" alt="Siedlung aus Baumhäusern hinter einer Mauer aus Holz"><figcaption>Eine Siedlung aus Baumhäusern</figcaption></figure>
+  </div>
+</section>
+
+<section class="tiefe">
+  <div class="kopf">
+    <h2>Hinter jedem Tor wohnt etwas anderes</h2>
+    <p>Es gibt 11 Dungeons, und keiner sieht aus wie der andere. Am Ende steht immer ein Boss, der es ernst meint. Fünf Klassen mit je zehn Fähigkeiten halten dagegen.</p>
+  </div>
+  <figure class="gross"><img src="bilder/prisma.jpg" width="1600" height="900" loading="lazy" alt="Boss in einem blauen Kristallsaal, um ihn herum ein Wirbel aus Licht"><figcaption>Der Boss der Prismenhöhle</figcaption></figure>
+  <div class="tore">
+    <figure><img src="bilder/gruft.jpg" width="1200" height="675" loading="lazy" alt="Kleine Gruft mit grün leuchtendem Portal"><figcaption>Verfluchte Gruft</figcaption></figure>
+    <figure><img src="bilder/aschenschlund.jpg" width="1200" height="675" loading="lazy" alt="Eingang in Form eines gehörnten Schädels mit glühendem Portal"><figcaption>Aschenschlund</figcaption></figure>
+    <figure><img src="bilder/jadetempel.jpg" width="1200" height="675" loading="lazy" alt="Stufentempel mit steinernen Gesichtern und goldenem Portal"><figcaption>Jadetempel</figcaption></figure>
+  </div>
+</section>
+
+<section class="zusammen">
+  <div class="paar">
+    <figure><img src="bilder/kaiser.jpg" width="1280" height="853" loading="lazy" alt="Drei Helden stehen gemeinsam vor dem riesigen Kaiser der Leere"><figcaption>Zu dritt vor Nyxarion, dem Kaiser der Leere</figcaption></figure>
+    <div class="text">
+      <h2>Zu fünft ins Schloss</h2>
+      <p>Quests, Dungeons und Bosse spielt ihr gemeinsam. Jeder behält seinen eigenen Helden und bekommt eigene Beute.</p>
+      <ol>
+        <li>Im Spiel <strong>O</strong> drücken und oben „Online“ einschalten.</li>
+        <li>Im selben WLAN tauchen die anderen von selbst auf. Dann „Einladen“ drücken.</li>
+        <li>Über das Internet öffnet einer die Gruppe und schickt den anderen seinen Code. Dafür muss sein Router mitspielen.</li>
+      </ol>
+      <p>Alle brauchen dieselbe Version. Klappt das Verbinden nicht, ladet das Spiel hier einmal neu herunter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="los">
+  <div class="paar">
+    <div>
+      <h2>So startest du</h2>
+      <ol>
+        <li>ZIP herunterladen und entpacken.</li>
+        <li>„Legenden von Eldoria.exe“ doppelt anklicken. Installieren musst du nichts.</li>
+        <li>Helden erstellen und die Welt betreten.</li>
+      </ol>
+      <p>Windows zeigt beim ersten Start vielleicht eine Warnung, weil das Spiel nicht signiert ist. Mit „Weitere Informationen“ und „Trotzdem ausführen“ geht es weiter.</p>
+    </div>
+    <div>
+      <h2>Neue Version?</h2>
+      <p>Der Knopf auf dieser Seite führt immer zur neuesten Version. Lade sie herunter und ersetze die alte Datei.</p>
+      <p>Deine Helden bleiben erhalten. Sie liegen nicht im Spielordner, sondern in deinem Windows-Konto.</p>
+    </div>
+  </div>
+  <div class="holen">
+    <a class="knopf" href="https://github.com/LucaxKrass/legenden-von-eldoria/releases/latest/download/Legenden-von-Eldoria.zip">Spiel herunterladen</a>
+    <p class="daten"><b>Version 1 vom 30.12.2026</b>Windows, 64 Bit · ZIP mit 49 MB</p>
+  </div>
+</section>
+</main>
+</body>
+</html>
